@@ -78,7 +78,7 @@ Place images in `assets/images/` and add the corresponding markup in `index.html
 ### Contact Form
 
 The contact form posts to the shared **mailer**
-(`https://mailer.thompsonblack.us/contact/grandfathershoney`), which verifies
+(`https://mailer.tgwab.us/contact/grandfathershoney`), which verifies
 Turnstile server-side, enforces a per-product Origin allowlist, fixes the
 recipient to the herald registry's `contact_to`, and emits the DEV-STANDARDS §6
 house format under golden tests.
