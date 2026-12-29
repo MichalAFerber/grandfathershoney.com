@@ -1,7 +1,8 @@
 // Opens every page of the built site under its own _headers policy, in Chromium, and fails
-// if the policy refuses anything, if a page's visit doesn't reach Plausible, or if the
-// contact form doesn't reach the mailer. Without this, a host that drops out of connect-src
-// goes unnoticed: the form says "Network error" and visits aren't counted.
+// if the policy refuses anything, if a page's visit doesn't reach Plausible, if the contact
+// form doesn't reach the mailer, or if a page scrolls sideways at 390 or 767 px (DS §3).
+// Without this, a host that drops out of connect-src goes unnoticed: the form says "Network
+// error" and visits aren't counted.
 //
 // Nothing leaves this machine: the pages are served from disk, and Turnstile, Plausible, and
 // the mailer are stand-ins. The hosts come from the pages themselves. This file is the same
@@ -105,6 +106,12 @@ for (const path of pages) {
     if (mail.length !== 1 || mail[0].email !== 'pat@example.test') {
       problems.push(`${path}: the form didn't reach the mailer; it says "${(await form.locator('[role=status]').textContent()).trim()}"`);
     }
+  }
+
+  for (const width of [390, 767]) {
+    await page.setViewportSize({ width, height: 844 });
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (wide > 0) problems.push(`${path}: scrolls sideways by ${wide} px at ${width} px`);
   }
 
   for (const refused of await page.evaluate(() => window.refused)) problems.push(`${path}: the policy refuses ${refused}`);
