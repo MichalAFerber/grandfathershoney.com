@@ -1,0 +1,32 @@
+# Opens every page under the policy in _headers and sends the contact form, with stand-ins
+# for the outside services. The form and the visitor counter stop, with nothing else to
+# notice, if their hosts drop out of the policy.
+
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Every page, the form, and the counter work under the policy
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.66.1
+          npx playwright install --with-deps chromium
+          node scripts/policy-check.mjs .

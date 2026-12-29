@@ -14,7 +14,7 @@
 # Site-specific CSP additions, on the same line per §12:
 #   • style-src + font-src: Google Fonts (Playfair Display & Source Sans Pro)—
 #     inherited client design, recorded as a §2 deviation in the README.
-#   • connect-src + form-action https://mailer.thompsonblack.us: the §6 contact
+#   • connect-src + form-action https://mailer.tgwab.us: the §6 contact
 #     form—fetch() is governed by connect-src (§7); form-action covers the
 #     native no-JS fallback the form's action attribute declares.
 #   • frame-src https://www.youtube.com: the Resources video embeds. The
@@ -29,7 +29,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.thompsonblack.us https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://plausible.thompsonblack.us https://mailer.thompsonblack.us; manifest-src 'self'; frame-src https://challenges.cloudflare.com https://www.youtube.com; base-uri 'none'; form-action 'self' https://mailer.thompsonblack.us; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.tgwab.us https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://plausible.tgwab.us https://mailer.tgwab.us; manifest-src 'self'; frame-src https://challenges.cloudflare.com https://www.youtube.com; base-uri 'none'; form-action 'self' https://mailer.tgwab.us; frame-ancestors 'none'
   ! Access-Control-Allow-Origin
 
 # --- Indexing: pages.dev is never a canonical host (§11) ---------------------
